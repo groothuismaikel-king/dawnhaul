@@ -1,17 +1,25 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// DAWNHAUL — hand-in program (Node 22, standard library only).
+//
+// Haul the only sun across a frozen night-world: the sun fell into Emberwick,
+// small and sleepy, and you tow it on a cart through a 4,800x3,600 open world
+// of 12 sleeping towns, 96 named landmarks and 240 ember shrines. The mechanic
+// is the map — the sun thaws a permanent spring behind the cart (10,800 thaw
+// cells), towns wake inside its ring and light their windows, villagers come
+// out, and caravans start running the road you melted. STOKE the sun to melt
+// fast and burn coal; BANK the embers to save coal while frost creeps back at
+// the spring's edge. Frost-wolves hunt whoever leaves the light; step down
+// from the cart and your lantern thaws a little on foot. Wake all 12 towns
+// and raise the sun at Dawnspire.
+//
+// The game is this directory's game/ folder: plain static files a desktop
+// browser loads offline (game/index.html plus its ES modules, no library, no
+// network request). This program copies game/ and screenshots/ from beside
+// itself to /output and writes /output/dossier.json, the summary the judge
+// reads, with the vendored make.fun library in vendor/makefun-game.ts.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
-
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
 import { join } from 'node:path';
